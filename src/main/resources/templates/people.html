@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista osób</title>
+</head>
+<body>
+<h1>Lista osób</h1>
+<table border="1">
+    <tr>
+        <th>Lp.</th>
+        <th>Imię</th>
+        <th>Nazwisko</th>
+        <th></th>
+    </tr>
+    <tr th:each="person, stat : ${peopleData}">
+        <td th:text="${stat.index}"></td>
+        <td th:text="${person.firstName}"></td>
+        <td th:text="${person.familyName}"></td>
+        <td><a th:href="@{/person/{id}(id=${stat.index})}">Szczegóły</a></td>
+    </tr>
+</table>
+<a th:href="@{/add}">Dodaj osobę</a>
+</body>
+</html>
